@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { SeasonalHeroMoment } from "@/components/common/SeasonalExperience";
 
 type Slide = {
   image: string;
@@ -63,6 +64,7 @@ export default function HeroSlider() {
 
   return (
     <section className="relative group h-[100svh] min-h-[34rem] w-full overflow-hidden sm:min-h-[40rem]">
+      <SeasonalHeroMoment />
       {slides.map((slide, index) => (
         <div
           key={slide.image}

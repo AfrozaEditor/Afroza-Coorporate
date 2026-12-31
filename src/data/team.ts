@@ -18,13 +18,6 @@ export type TeamMember = {
   socials: TeamSocial[];
 };
 
-const defaultSocials: TeamSocial[] = [
-  { id: "linkedin", name: "LinkedIn", href: "https://linkedin.com/in/votreprofil" },
-  { id: "facebook", name: "Facebook", href: "https://facebook.com/votrepage" },
-  { id: "whatsapp", name: "Whatsapp", href: "https://www.tiktok.com/@afrozaeditor" },
-  { id: "github", name: "Github", href: "https://github.com/AfrozaEditor" },
-];
-
 export const teamMembers: TeamMember[] = [
   {
     slug: "karel-ondo",
@@ -42,7 +35,10 @@ export const teamMembers: TeamMember[] = [
       "Accompagne les clients de l'idée à la mise en production.",
       "Aligne les équipes autour d'objectifs mesurables.",
     ],
-    socials: defaultSocials,
+    socials: [
+      { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/in/jean-karel-ondo-b3a147304" },
+      { id: "github", name: "GitHub", href: "https://github.com/jesuis-karel" },
+    ],
   },
   {
     slug: "bell-aqil",
@@ -60,7 +56,10 @@ export const teamMembers: TeamMember[] = [
       "Fluidifie la relation entre les clients et l'équipe technique.",
       "Maintient le niveau d'exigence sur les livrables.",
     ],
-    socials: defaultSocials,
+    socials: [
+      { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/in/bello-dev-ops" },
+      { id: "github", name: "GitHub", href: "https://github.com/Bello-dev" },
+    ],
   },
   {
     slug: "jedidia-kamdem-souop",
@@ -79,10 +78,11 @@ export const teamMembers: TeamMember[] = [
       "Travaille sur la performance, la sécurité et la maintenabilité.",
     ],
     socials: [
-      { id: "linkedin", name: "LinkedIn", href: "https://linkedin.com/in/jedidia-kamdem-souop-ba58753b0/" },
+      { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/in/jedidia-kamdem-souop-ba58753b0" },
       { id: "github", name: "Github", href: "https://github.com/JedidiaDev" },
       { id: "instagram", name: "Instagram", href: "https://instagram.com/kamdemjedidia" },
       { id: "facebook", name: "Facebook", href: "https://facebook.com/jedidia.kamdem" },
+      { id: "portfolio", name: "Portfolio", href: "https://anonym.is-a.dev/" },
     ],
   },
   {
@@ -101,7 +101,9 @@ export const teamMembers: TeamMember[] = [
       "Coordonne les contenus créatifs et les campagnes.",
       "Aide les clients à clarifier leur promesse de marque.",
     ],
-    socials: defaultSocials,
+    socials: [
+      { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/in/hassan-feze-408a41367" },
+    ],
   },
   // {
   //   slug: "bell-aqil",
@@ -137,7 +139,10 @@ export const teamMembers: TeamMember[] = [
       "Prototype des assistants et workflows augmentés par l'IA.",
       "Produit des analyses lisibles pour guider l'action.",
     ],
-    socials: defaultSocials,
+    socials: [
+      { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/in/jires-nana-0151a4356" },
+      { id: "github", name: "GitHub", href: "https://github.com/Jires113" },
+    ],
   },
   {
     slug: "simo-menelik",
@@ -155,7 +160,9 @@ export const teamMembers: TeamMember[] = [
       "Modélise les données selon les besoins métier.",
       "Renforce les bases techniques des plateformes livrées.",
     ],
-    socials: defaultSocials,
+    socials: [
+      { id: "github", name: "GitHub", href: "https://github.com/MenelasJunior1" },
+    ],
   },
   {
     slug: "franck-azab",
@@ -173,7 +180,11 @@ export const teamMembers: TeamMember[] = [
       "Travaille l'ergonomie des interfaces sur petits écrans.",
       "Optimise les expériences pour les contraintes du terrain.",
     ],
-    socials: defaultSocials,
+    socials: [
+      { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/in/franck-azab" },
+      { id: "github", name: "GitHub", href: "https://github.com/kaezerwatto" },
+      { id: "portfolio", name: "Portfolio", href: "https://franck-azab.dev/" },
+    ],
   },
   // {
   //   slug: "melotech",
@@ -193,6 +204,27 @@ export const teamMembers: TeamMember[] = [
   //   ],
   //   socials: defaultSocials,
   // },
+  {
+    slug: "yvan-dessap",
+    name: "Yvan Dessap",
+    role: "Designer",
+    photo: "/images/team/team10.jpg",
+    headline: "Design et expérience utilisateur.",
+    bio:
+      "Yvan conçoit des interfaces attrayantes et intuitives. Il travaille sur la création de designs qui améliorent l'expérience utilisateur et renforcent l'identité de la marque.",
+    location: "Yaoundé, Cameroun",
+    focus: ["Design", "Expérience utilisateur", "Interface"],
+    skills: ["Figma", "UI Design", "UX Research", "Prototypage"],
+    highlights: [
+      "Crée des designs modernes et fonctionnels.",
+      "Mise en place d'expériences utilisateur optimales.",
+      "Collaboration avec les équipes techniques pour implémenter les designs.",
+    ],
+    socials: [
+      { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/in/dessap-sa-a-yvan-lendl-545b123ab" },
+      { id: "behance", name: "Behance", href: "https://www.behance.net/dessapyvan" },
+    ],
+  },
 ];
 
 export function getTeamMemberBySlug(slug: string) {

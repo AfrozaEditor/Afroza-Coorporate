@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./styles/globals.css";
+import { SeasonalExperience } from "@/components/common/SeasonalExperience";
 
 const siteUrl = "https://afroza-editor.tech"; // remplace par ton vrai domaine
 
@@ -90,7 +91,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className="h-full antialiased overflow-x-hidden">
       <body className="min-h-full flex flex-col overflow-x-hidden">
-        {children}
+        <SeasonalExperience>{children}</SeasonalExperience>
       </body>
     </html>
   );

@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Phone, Mail, MapPin, ChevronDown, Search, Menu, X } from "lucide-react";
+import { Phone, Mail, MapPin, ChevronDown, Search, Menu, X, Moon, Sun } from "lucide-react";
+import { MONO_MODE_EVENT, getMonoMode, setMonoMode } from "@/components/common/SeasonalExperience";
 import { SocialIcon } from "../ui/social-icon";
 import { socials } from "@/config/social";
 import { services } from "@/data/services";
@@ -135,7 +136,7 @@ function CaretIcon() {
   );
 }
 
-function NavList({ dark, onSearch }: { dark: boolean; onSearch: () => void }) {
+function NavList({ dark, onSearch, monoDark, onToggleMono }: { dark: boolean; onSearch: () => void; monoDark: boolean; onToggleMono: () => void }) {
   const pathname = usePathname()
   const linkColor = dark ? "text-ink hover:text-brand" : "text-white/90";
   return (
@@ -177,6 +178,15 @@ function NavList({ dark, onSearch }: { dark: boolean; onSearch: () => void }) {
       })}
       <button
         type="button"
+        aria-label={monoDark ? "Activer le mode clair" : "Activer le mode sombre"}
+        title={monoDark ? "Mode clair" : "Mode sombre"}
+        onClick={onToggleMono}
+        className={`transition-colors ${linkColor}`}
+      >
+        {monoDark ? <Sun size={18} /> : <Moon size={18} />}
+      </button>
+      <button
+        type="button"
         aria-label="Rechercher"
         onClick={onSearch}
         className={`transition-colors ${linkColor}`}
@@ -194,6 +204,7 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [monoDark, setMonoDark] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const searchResults = useMemo(() => {
@@ -229,6 +240,25 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const syncMonoMode = () => {
+      setMonoDark(getMonoMode() === "dark");
+    };
+    syncMonoMode();
+    window.addEventListener(MONO_MODE_EVENT, syncMonoMode);
+    window.addEventListener("storage", syncMonoMode);
+    return () => {
+      window.removeEventListener(MONO_MODE_EVENT, syncMonoMode);
+      window.removeEventListener("storage", syncMonoMode);
+    };
+  }, []);
+
+  const toggleMonoMode = useCallback(() => {
+    const nextMode = monoDark ? "light" : "dark";
+    setMonoDark(nextMode === "dark");
+    setMonoMode(nextMode);
+  }, [monoDark]);
 
   // Ferme le menu mobile quand on change de page
   useEffect(() => {
@@ -271,14 +301,14 @@ export default function Header() {
   return (
     <>
       {/* Transparent header sitting over the hero */}
-      <div className="absolute inset-x-0 top-0 z-40 justify-center items-center ">
+      <div className="seasonal-header absolute inset-x-0 top-0 z-40 justify-center items-center ">
         <div className="items-center flex justify-center">
           <div className="py-3 flex justify-between max-w-6xl w-full">
           <div className="text-white hidden md:block">
             <ul className="flex items-center gap-7 text-sm">
               <li className="flex items-center gap-2">
                 <span className="text-accent"><Phone size={14} /></span>
-                +237 656 921 921
+                +237 696 269 932
               </li>
               <li className="flex items-center gap-2">
                 <span className="text-accent"><Mail size={14} /></span>
@@ -315,7 +345,7 @@ export default function Header() {
                 <Image src="/images/logo.png" alt="Afroza Editor" width={80} height={80} />
               </Link>
             </div>
-            <NavList dark={false} onSearch={openSearch} />
+            <NavList dark={false} onSearch={openSearch} monoDark={monoDark} onToggleMono={toggleMonoMode} />
             <div className="flex items-center pr-6 lg:hidden">
               <button
                 type="button"
@@ -343,7 +373,7 @@ export default function Header() {
               <Image src="/images/logo.png" alt="Afroza Editor" width={80} height={80} className="" />
             </Link>
           </div>
-          <NavList dark={false} onSearch={openSearch} />
+          <NavList dark={false} onSearch={openSearch} monoDark={monoDark} onToggleMono={toggleMonoMode} />
           <div className="flex items-center lg:hidden">
             <button
               type="button"
@@ -443,11 +473,21 @@ export default function Header() {
           <Search size={16} /> Rechercher
         </button>
 
+        <button
+          type="button"
+          aria-label={monoDark ? "Activer le mode clair" : "Activer le mode sombre"}
+          onClick={toggleMonoMode}
+          className="mt-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-white/90 hover:text-accent"
+        >
+          {monoDark ? <Sun size={16} /> : <Moon size={16} />}
+          {monoDark ? "Mode clair" : "Mode sombre"}
+        </button>
+
         {/* Coordonnées + réseaux sociaux */}
         <div className="mt-6 space-y-3 border-t border-white/10 pt-6">
           <a href="tel:+237656921921" className="flex items-center gap-2 text-sm text-white/80">
             <span className="text-accent"><Phone size={14} /></span>
-            +237 656 921 921
+            +237 696 269 932
           </a>
           <a href="mailto: afroza.editor@gmail.com" className="flex items-center gap-2 text-sm text-white/80">
             <span className="text-accent"><Mail size={14} /></span>
