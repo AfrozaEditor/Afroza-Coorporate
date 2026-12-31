@@ -638,30 +638,32 @@ export default async function Home() {
 
         </div>
       </section>
-      {/* Map / Localisation */}
-      <section className="relative flex h-80 items-center justify-center overflow-hidden bg-gradient-to-b from-zinc-100 to-zinc-200">
-        <div
-          className="absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              "linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-        <div className="relative flex flex-col items-center">
-          <div className="relative">
-            <span className="pulse-ring absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/40" />
-            <Image
-              src="/images/location_logo.png"
-              alt="CRADAT, Yaoundé"
-              width={64}
-              height={84}
-              className="float-anim relative drop-shadow-xl"
-            />
+      {/* Map / Localisation réelle */}
+      <section id="localisation" className="relative overflow-hidden bg-zinc-100">
+        <div className="relative h-[24rem] w-full sm:h-[30rem]">
+          <iframe
+            title="Localisation d'Afroza Editor au CRADAT, Yaoundé"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=11.5105%2C3.8612%2C11.5229%2C3.8721&layer=mapnik&marker=3.86662%2C11.51671"
+            className="absolute inset-0 h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+          <div className="absolute inset-x-4 bottom-4 flex flex-col gap-3 sm:inset-x-8 sm:bottom-8 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-md rounded-2xl bg-white/95 px-5 py-4 shadow-xl backdrop-blur-sm sm:px-6">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Nous trouver</p>
+              <h2 className="mt-1 text-xl font-extrabold text-ink sm:text-2xl">CRADAT, Yaoundé</h2>
+              <p className="mt-1 text-sm text-ink/70">Cameroun · Ngoa-Ekellé</p>
+            </div>
+            <a
+              href="https://www.openstreetmap.org/?mlat=3.86662&mlon=11.51671#map=17/3.86662/11.51671"
+              target="_blank"
+              rel="noreferrer"
+              className="pointer-events-auto inline-flex items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-brand-dark"
+            >
+              Ouvrir l&apos;itinéraire <span className="ml-2">↗</span>
+            </a>
           </div>
-          <p className="mt-4 rounded-full bg-white px-5 py-2 text-sm font-semibold text-ink shadow-md">
-            CRADAT, Yaoundé — Cameroun
-          </p>
         </div>
       </section>
 

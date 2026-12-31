@@ -19,10 +19,10 @@ export default function Footer() {
 
         {/* Head office bar — overlaps the top of the footer, height adapts naturally */}
         <div className="relative z-10 px-4 sm:px-6">
-          <div className="mx-auto grid max-w-6xl -mt-25  gap-px overflow-hidden rounded-2xl bg-[#0F6562] sm:grid-cols-3 sm:rounded-full">
+          <div className="mx-auto grid max-w-6xl -mt-25  gap-px overflow-hidden rounded-2xl bg-ink sm:grid-cols-3 sm:rounded-full">
             {[
               { icon: <Pin />, title: "Head Office", text: "CRADAT, Yaoundé — Cameroun" },
-              { icon: <Phone />, title: "Call Us", text: "+237 656 921 921" },
+              { icon: <Phone />, title: "Call Us", text: "+237 696 269 932" },
               { icon: <Mail />, title: "Mail Us", text: "afroza.editor@gmail.com" },
             ].map((box, i) => (
               <Reveal key={box.title} delay={i * 120}>
@@ -119,7 +119,7 @@ export default function Footer() {
             </form>
           </Reveal>
         </div>
-        <div className="relative z-10 border-t border-white/10 py-5 text-center text-xs text-white/60">
+        <div className="seasonal-footer relative z-10 border-t border-white/10 py-5 text-center text-xs text-white/60">
           Copyright © 2026 Afroza Editor. Tous droits réservés.
         </div>
       </footer>

@@ -1,15 +1,19 @@
 "use server";
 
+import { createHash } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { isSupabaseConfigured, REMEMBER_COOKIE } from "@/lib/supabase/env";
+import { isSupabaseAdminConfigured, isSupabaseConfigured, REMEMBER_COOKIE } from "@/lib/supabase/env";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 export type FormState = { error?: string; success?: string; email?: string };
 
 const NOT_CONFIGURED =
   "Supabase n'est pas configuré : renseignez NEXT_PUBLIC_SUPABASE_URL et NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY.";
+const SECURITY_NOT_CONFIGURED =
+  "Le contrôle de sécurité de la connexion n'est pas configuré. Contactez l'administrateur.";
 
 function safeNext(value: FormDataEntryValue | null) {
   const next = typeof value === "string" ? value : "";
@@ -29,18 +33,34 @@ async function siteOrigin() {
   return `${proto}://${host}`;
 }
 
+async function requestAddressHash() {
+  const requestHeaders = await headers();
+  const forwarded = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const address = forwarded || requestHeaders.get("x-real-ip") || requestHeaders.get("cf-connecting-ip") || "unknown";
+  return createHash("sha256")
+    .update(`${process.env.SUPABASE_SERVICE_ROLE_KEY ?? "afroza"}:${address}`)
+    .digest("hex");
+}
+
 export async function signIn(_prev: FormState, formData: FormData): Promise<FormState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
   const remember = formData.get("remember") === "on";
   if (!isSupabaseConfigured) return { error: NOT_CONFIGURED, email };
+  if (!isSupabaseAdminConfigured) return { error: SECURITY_NOT_CONFIGURED, email };
   if (!email || !password) {
     return { error: "Saisissez votre adresse e-mail et votre mot de passe.", email };
   }
 
   const supabase = await createClient({ remember });
+  const admin = createAdminClient();
+  const ipHash = await requestAddressHash();
 
-  const { data: lockSeconds } = await supabase.rpc("login_lock_seconds", { p_email: email });
+  const { data: lockSeconds, error: lockError } = await admin.rpc("login_lock_seconds", {
+    p_email: email,
+    p_ip_hash: ipHash,
+  });
+  if (lockError) return { error: SECURITY_NOT_CONFIGURED, email };
   if (typeof lockSeconds === "number" && lockSeconds > 0) {
     return { error: lockMessage(lockSeconds), email };
   }
@@ -48,7 +68,11 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error || !data.user) {
     if (error?.code === "invalid_credentials") {
-      const { data: failure } = await supabase.rpc("login_register_failure", { p_email: email });
+      const { data: failure, error: failureError } = await admin.rpc("login_register_failure", {
+        p_email: email,
+        p_ip_hash: ipHash,
+      });
+      if (failureError) return { error: SECURITY_NOT_CONFIGURED, email };
       const { lock_seconds = 0, remaining = 0 } = (failure ?? {}) as {
         lock_seconds?: number;
         remaining?: number;
@@ -81,7 +105,7 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
     };
   }
 
-  await supabase.rpc("login_clear_failures");
+  await admin.rpc("login_clear_failures", { p_email: email });
 
   const cookieStore = await cookies();
   if (remember) {

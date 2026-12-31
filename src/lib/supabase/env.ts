@@ -6,6 +6,10 @@ export const supabaseKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
   "";
 
+// Clé strictement serveur : ne jamais la préfixer par NEXT_PUBLIC_.
+export const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY ?? "";
+export const isSupabaseAdminConfigured = Boolean(supabaseUrl && supabaseServiceRoleKey);
+
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey);
 
 export const NEWS_IMAGES_BUCKET = "news-images";

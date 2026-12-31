@@ -1,4 +1,6 @@
-import { FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaGithub, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import { FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram, FaYoutube, FaGithub, FaTiktok, FaWhatsapp, FaBehance } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
+import { Globe2 } from "lucide-react";
 
 interface SocialIconProps {
   id: string;
@@ -23,6 +25,12 @@ export function SocialIcon({ id, size = 18 }: SocialIconProps) {
       return <FaTiktok size={size} />;
     case "whatsapp":
       return <FaWhatsapp size={size} />;
+    case "behance":
+      return <FaBehance size={size} />;
+    case "x":
+      return <FaXTwitter size={size} />;
+    case "portfolio":
+      return <Globe2 size={size} />;
     default:
       return null;
   }

@@ -7,7 +7,7 @@ const contactItems = [
   {
     icon: <Phone size={24} />,
     label: "Téléphone",
-    value: "+237 656 921 921",
+    value: "+237 696 269 932",
   },
   {
     icon: <Mail size={24} />,

@@ -84,11 +84,14 @@ mêmes variables dans Vercel (**Settings › Environment Variables**, environnem
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Project Settings › API › Project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Project Settings › API Keys › *publishable* (ou l'ancienne clé `anon`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Project Settings › API Keys › *service_role* — serveur uniquement, jamais côté client |
 | `NEXT_PUBLIC_SITE_URL` | `https://afroza-editor.tech` |
 | `NEXT_PUBLIC_WHATSAPP_CHANNEL_URL` | Lien d'invitation de la chaîne WhatsApp |
 
-Aucune clé secrète (`service_role`) n'est nécessaire : toutes les écritures
-passent par la session de l'éditeur et sont contrôlées par les règles RLS.
+La clé `service_role` est nécessaire uniquement pour le rate limiting interne des
+connexions. Elle ne doit jamais être préfixée par `NEXT_PUBLIC_`, ni exposée au
+navigateur. Les autres écritures passent par la session de l'éditeur et sont
+contrôlées par les règles RLS.
 Redéployez après avoir ajouté les variables.
 
 Tant que ces variables sont absentes, le site public affiche le contenu
